@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Anonymous Gaming Form</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #000000, #1a0000);
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            margin: auto;
+            background: #111;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 0 25px red;
+        }
+
+        h1 {
+            color: #ff0000;
+            text-shadow: 0 0 10px red;
+        }
+
+        .countdown {
+            font-size: 18px;
+            margin: 15px 0;
+            color: #00ffcc;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            background: #ff0000;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #cc0000;
+            box-shadow: 0 0 10px red;
+        }
+
+        .info {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎮 Anonymous Gaming Form</h1>
+
+    <div class="info">
+        🏆 Winner: ₦20,000 <br>
+        💵 Registration: ₦500 <br>
+        📅 Tournament Date: February 20 <br>
+        ⏱ Maximum Recording Time: 1 Hour
+    </div>
+
+    <div class="countdown">
+        ⏳ Tournament Starts In: <span id="timer"></span>
+    </div>
+
+    <form id="gamingForm" action="https://formspree.io/f/mqedlloa" method="POST">
+        
+        <input type="text" name="Player ID" placeholder="Enter your Free Fire Player ID" required>
+        
+        <input type="number" name="Age" placeholder="Enter your Age" required>
+        
+        <input type="email" name="Email" placeholder="Enter your Email" required>
+        
+        <input type="text" name="Whatsapp" placeholder="Enter your WhatsApp Number" required>
+        
+        <textarea name="Reason" placeholder="Why are you contesting?" rows="4" required></textarea>
+        
+        <button type="submit">Register Now</button>
+
+    </form>
+</div>
+
+<script>
+    // Countdown
+    const tournamentDate = new Date("Feb 20, 2026 00:00:00").getTime();
+
+    const timer = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = tournamentDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("timer").innerHTML =
+            days + "d " + hours + "h "
+            + minutes + "m " + seconds + "s ";
+
+        if (distance < 0) {
+            clearInterval(timer);
+            document.getElementById("timer").innerHTML = "TOURNAMENT STARTED!";
+        }
+    }, 1000);
+
+
+    // Auto Redirect After Submit
+    const form = document.getElementById("gamingForm");
+
+    form.addEventListener("submit", function() {
+        setTimeout(function() {
+            window.location.href = "https://youtube.com/@anonymous-gamer010?si=pRzI0X6EQg2qR5o";
+        }, 2000); // 2 seconds delay
+    });
+</script>
+
+</body>
+</html>
