@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Anonymous Gaming Form</title>
+    <title>Anonymous Gaming Tournament</title>
     <style>
         body {
             margin: 0;
@@ -13,7 +13,7 @@
 
         .container {
             width: 90%;
-            max-width: 500px;
+            max-width: 600px;
             margin: auto;
             background: #111;
             padding: 25px;
@@ -27,7 +27,26 @@
             text-shadow: 0 0 10px red;
         }
 
-        .countdown {
+        .info {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .rules {
+            text-align: left;
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+
+        .rules h2 {
+            color: #ff4444;
+            text-align: center;
+        }
+
+        .counter {
             font-size: 18px;
             margin: 15px 0;
             color: #00ffcc;
@@ -51,6 +70,7 @@
             cursor: pointer;
             font-weight: bold;
             width: 100%;
+            margin-top: 10px;
         }
 
         button:hover {
@@ -58,29 +78,42 @@
             box-shadow: 0 0 10px red;
         }
 
-        .info {
-            margin-bottom: 15px;
-            font-size: 14px;
+        .checkbox {
+            margin-top: 10px;
+            text-align: left;
+            font-size: 13px;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>🎮 Anonymous Gaming Form</h1>
+    <h1>🎮 Anonymous Gaming Tournament</h1>
 
     <div class="info">
-        🏆 Winner: ₦20,000 <br>
-        💵 Registration: ₦500 <br>
-        📅 Tournament Date: February 20 <br>
-        ⏱ Maximum Recording Time: 1 Hour
+        👥 Maximum Players: 50 <br>
+        ⏱ Match Duration: 1 Hour
     </div>
 
-    <div class="countdown">
-        ⏳ Tournament Starts In: <span id="timer"></span>
+    <!-- PLAYER COUNTER -->
+    <div class="counter">
+        Registered Players: <span id="playerCount">0</span> / 50
     </div>
 
-    <form id="gamingForm" action="https://formspree.io/f/mqedlloa" method="POST">
+    <!-- RULES -->
+    <div class="rules">
+        <h2>📜 Rules & Regulations</h2>
+        <ul>
+            <li>Only registered Player IDs will be allowed.</li>
+            <li>No hacking or use of modded apps.</li>
+            <li>Players must record gameplay (1 hour max).</li>
+            <li>Any misconduct leads to disqualification.</li>
+            <li>Organizer decisions are final.</li>
+        </ul>
+    </div>
+
+    <!-- FORM -->
+    <form id="gamingForm" action="https://formspree.io/f/mzdawzga" method="POST">
         
         <input type="text" name="Player ID" placeholder="Enter your Free Fire Player ID" required>
         
@@ -91,6 +124,11 @@
         <input type="text" name="Whatsapp" placeholder="Enter your WhatsApp Number" required>
         
         <textarea name="Reason" placeholder="Why are you contesting?" rows="4" required></textarea>
+
+        <div class="checkbox">
+            <input type="checkbox" id="agree" required>
+            <label for="agree">I agree to the rules and regulations</label>
+        </div>
         
         <button type="submit">Register Now</button>
 
@@ -98,36 +136,31 @@
 </div>
 
 <script>
-    // Countdown
-    const tournamentDate = new Date("Feb 20, 2026 00:00:00").getTime();
-
-    const timer = setInterval(function() {
-        const now = new Date().getTime();
-        const distance = tournamentDate - now;
-
-        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-        document.getElementById("timer").innerHTML =
-            days + "d " + hours + "h "
-            + minutes + "m " + seconds + "s ";
-
-        if (distance < 0) {
-            clearInterval(timer);
-            document.getElementById("timer").innerHTML = "TOURNAMENT STARTED!";
-        }
-    }, 1000);
-
-
-    // Auto Redirect After Submit
+    const maxPlayers = 50;
+    const playerCountElement = document.getElementById("playerCount");
     const form = document.getElementById("gamingForm");
 
-    form.addEventListener("submit", function() {
-        setTimeout(function() {
-            window.location.href = "https://youtube.com/@anonymous-gamer010?si=pRzI0X6EQg2qR5o";
-        }, 2000); // 2 seconds delay
+    let currentPlayers = localStorage.getItem("playerCount");
+
+    if (!currentPlayers) {
+        currentPlayers = 0;
+    } else {
+        currentPlayers = parseInt(currentPlayers);
+    }
+
+    playerCountElement.innerText = currentPlayers;
+
+    if (currentPlayers >= maxPlayers) {
+        form.style.display = "none";
+        playerCountElement.innerText = "Registration Closed";
+    }
+
+    form.addEventListener("submit", function () {
+        if (currentPlayers < maxPlayers) {
+            currentPlayers++;
+            localStorage.setItem("playerCount", currentPlayers);
+            playerCountElement.innerText = currentPlayers;
+        }
     });
 </script>
 
