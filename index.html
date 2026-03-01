@@ -5,68 +5,62 @@
     <style>
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #000000, #1a0000);
-            color: white;
-            text-align: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
         }
 
         .container {
             width: 90%;
-            max-width: 600px;
-            margin: auto;
-            background: #111;
-            padding: 25px;
-            border-radius: 15px;
-            margin-top: 40px;
-            box-shadow: 0 0 25px red;
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
         }
 
         h1 {
-            color: #ff0000;
-            text-shadow: 0 0 10px red;
+            text-align: center;
+            color: #1f2937;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #111827;
         }
 
         .info {
-            margin-bottom: 15px;
-            font-size: 14px;
-        }
-
-        .rules {
-            text-align: left;
-            background: #1a1a1a;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 20px 0;
-            font-size: 13px;
-        }
-
-        .rules h2 {
-            color: #ff4444;
             text-align: center;
+            margin-bottom: 20px;
+            font-size: 15px;
         }
 
-        .counter {
-            font-size: 18px;
-            margin: 15px 0;
-            color: #00ffcc;
+        .about, .rules, .contact {
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .rules ul {
+            padding-left: 18px;
         }
 
         input, textarea {
             width: 100%;
             padding: 12px;
             margin: 10px 0;
-            border-radius: 8px;
-            border: none;
-            outline: none;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
         }
 
         button {
-            background: #ff0000;
+            background: #2563eb;
             color: white;
             padding: 12px;
             border: none;
-            border-radius: 8px;
+            border-radius: 6px;
             cursor: pointer;
             font-weight: bold;
             width: 100%;
@@ -74,45 +68,69 @@
         }
 
         button:hover {
-            background: #cc0000;
-            box-shadow: 0 0 10px red;
+            background: #1e40af;
         }
 
         .checkbox {
-            margin-top: 10px;
-            text-align: left;
             font-size: 13px;
+            margin-top: 10px;
         }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>🎮 Anonymous Gaming Tournament</h1>
+
+    <h1>🎮 Anonymous Gaming Weekly Tournament</h1>
 
     <div class="info">
-        👥 Maximum Players: 50 <br>
+        🏆 Prize Pool: ₦10,000 (Winner) <br>
         ⏱ Match Duration: 1 Hour
     </div>
 
-    <!-- PLAYER COUNTER -->
-    <div class="counter">
-        Registered Players: <span id="playerCount">0</span> / 50
+    <!-- ABOUT SECTION -->
+    <div class="about">
+        <h2>About Anonymous Gaming</h2>
+        <p>
+            My dream is to become a successful YouTuber and prove that you can make money playing games.
+            That is why I organize weekly tournaments where players can compete and earn money 
+            without giving anything in return.
+        </p>
+        <p>
+            This platform is built to support gamers and create fair competition.
+            No hidden fees. No tricks. Just gaming.
+        </p>
     </div>
 
     <!-- RULES -->
     <div class="rules">
         <h2>📜 Rules & Regulations</h2>
         <ul>
-            <li>Only registered Player IDs will be allowed.</li>
-            <li>No hacking or use of modded apps.</li>
-            <li>Players must record gameplay (1 hour max).</li>
+            <li>Only registered Player IDs will be allowed to participate.</li>
+            <li>No hacking or use of modded applications.</li>
+            <li>Players must record gameplay (maximum 1 hour).</li>
+            <li>No admin will ever ask for your password.</li>
             <li>Any misconduct leads to disqualification.</li>
             <li>Organizer decisions are final.</li>
         </ul>
     </div>
 
-    <!-- FORM -->
+    <!-- REGISTRATION FORM -->
+    <h2>Register Now</h2>
+
     <form id="gamingForm" action="https://formspree.io/f/mzdawzga" method="POST">
         
         <input type="text" name="Player ID" placeholder="Enter your Free Fire Player ID" required>
@@ -123,44 +141,47 @@
         
         <input type="text" name="Whatsapp" placeholder="Enter your WhatsApp Number" required>
         
-        <textarea name="Reason" placeholder="Why are you contesting?" rows="4" required></textarea>
+        <textarea name="Reason" placeholder="Why do you want to participate?" rows="4" required></textarea>
 
         <div class="checkbox">
             <input type="checkbox" id="agree" required>
-            <label for="agree">I agree to the rules and regulations</label>
+            <label for="agree">I agree to the rules and understand no admin will ask for my password</label>
         </div>
         
-        <button type="submit">Register Now</button>
+        <button type="submit">Register</button>
 
     </form>
+
+    <!-- CONTACT SECTION -->
+    <div class="contact">
+        <h2>Contact & Community</h2>
+        <p>📩 DM on Snapchat: <strong>@mranonymous.001</strong></p>
+        <p>📱 WhatsApp: +2349114124700</p>
+        <p>💬 Join our WhatsApp Group:
+            <a href="https://chat.whatsapp.com/C40o0Q0LohlI7IpuSY5TDj?mode=gi_t" target="_blank">
+                Click Here to Join
+            </a>
+        </p>
+        <p>📺 YouTube:
+            <a href="https://www.youtube.com/@MrAnonymous.001" target="_blank">
+                @MrAnonymous.001
+            </a>
+        </p>
+    </div>
+
+    <div class="footer">
+        © 2026 Anonymous Gaming. All Rights Reserved.
+    </div>
+
 </div>
 
 <script>
-    const maxPlayers = 50;
-    const playerCountElement = document.getElementById("playerCount");
     const form = document.getElementById("gamingForm");
 
-    let currentPlayers = localStorage.getItem("playerCount");
-
-    if (!currentPlayers) {
-        currentPlayers = 0;
-    } else {
-        currentPlayers = parseInt(currentPlayers);
-    }
-
-    playerCountElement.innerText = currentPlayers;
-
-    if (currentPlayers >= maxPlayers) {
-        form.style.display = "none";
-        playerCountElement.innerText = "Registration Closed";
-    }
-
-    form.addEventListener("submit", function () {
-        if (currentPlayers < maxPlayers) {
-            currentPlayers++;
-            localStorage.setItem("playerCount", currentPlayers);
-            playerCountElement.innerText = currentPlayers;
-        }
+    form.addEventListener("submit", function() {
+        setTimeout(function() {
+            window.location.href = "https://www.youtube.com/@MrAnonymous.001";
+        }, 2000);
     });
 </script>
 
